@@ -6,9 +6,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Controle de Bloco Cirúrgico</title>
     
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -25,20 +25,16 @@
         .animate-fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* ANIMAÇÃO DE CRESCIMENTO DA BARRA */
         .animate-grow { animation: growWidth 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: left; }
         @keyframes growWidth { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-        /* ANIMAÇÃO DA ROSCA (DONUT) */
         .grafico-donut { border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 4px 6px -1px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
         .grafico-donut:hover { transform: scale(1.05); }
         .grafico-donut-furo { width: 55%; height: 55%; background-color: white; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         
-        /* ANIMAÇÃO DO SCANNER AZUL DESCENDO */
         .scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(to right, transparent, rgba(59, 130, 246, 1), transparent); box-shadow: 0 0 20px rgba(59, 130, 246, 1), 0 0 40px rgba(59, 130, 246, 0.6); animation: scan 6s linear infinite; z-index: 15; }
         @keyframes scan { 0% { top: -10%; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
 
-        /* GRÁFICO FINANCEIRO SVG INTERATIVO */
         .grafico-linha path.area { animation: fadeArea 2s ease-out forwards; }
         .grafico-linha polyline.linha { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2s ease-out forwards; }
         .grafico-linha circle { transition: all 0.3s ease; transform-origin: center; transform-box: fill-box;}
@@ -105,7 +101,7 @@
         const [nomePaciente, setNomePaciente] = useState('');
         const [natureza, setNatureza] = useState('');
         const [porte, setPorte] = useState('');
-        const [classificacao, setClassificacao] = useState(''); // NOVO CAMPO
+        const [classificacao, setClassificacao] = useState('');
         const [especialidade, setEspecialidade] = useState('');
         const [cirurgia, setCirurgia] = useState('');
         const [outraCirurgia, setOutraCirurgia] = useState('');
@@ -165,7 +161,7 @@
                 paciente: nomePaciente.trim().toUpperCase(),
                 natureza: tipoRegistro === 'Cirurgia' ? natureza : '-', 
                 porte: tipoRegistro === 'Cirurgia' ? porte : '-', 
-                classificacao: tipoRegistro === 'Cirurgia' ? classificacao : '-', // Salvando a Classificação
+                classificacao: tipoRegistro === 'Cirurgia' ? classificacao : '-',
                 especialidade: (tipoRegistro === 'Cirurgia' || tipoRegistro === 'Suspensão') ? especialidade : '-', 
                 cirurgia: (tipoRegistro === 'Cirurgia' || tipoRegistro === 'Suspensão') ? cirurgiaFinal : '-', 
                 tipoExame: tipoRegistro === 'Exame' ? tipoExame : '-',
@@ -224,7 +220,7 @@
             totalSuspensas: 0,
             natureza: { 'Eletiva': 0, 'Urgência': 0, 'Emergência': 0 }, 
             porte: { 'Pequeno Porte': 0, 'Médio Porte': 0, 'Grande Porte': 0 }, 
-            classificacao: { 'Limpa': 0, 'Potencialmente Contaminada': 0, 'Contaminada': 0, 'Infectada': 0 }, // Novo Stats
+            classificacao: { 'Limpa': 0, 'Potencialmente Contaminada': 0, 'Contaminada': 0, 'Infectada': 0 },
             sr: { 'Sim': 0, 'Não': 0 }, 
             alta: { 'Casa': 0, 'UPI': 0, 'UTI': 0 }, 
             especialidade: {},
@@ -261,7 +257,7 @@
                 stats.totalCirurgias++;
                 if (r.natureza && r.natureza !== '-') stats.natureza[r.natureza]++; 
                 if (r.porte && r.porte !== '-') stats.porte[r.porte]++;
-                if (r.classificacao && r.classificacao !== '-') stats.classificacao[r.classificacao] = (stats.classificacao[r.classificacao] || 0) + 1; // Calculando classificação
+                if (r.classificacao && r.classificacao !== '-') stats.classificacao[r.classificacao] = (stats.classificacao[r.classificacao] || 0) + 1;
                 
                 if (r.especialidade && r.especialidade !== '-') {
                     if (!stats.especialidade[r.especialidade]) stats.especialidade[r.especialidade] = { total: 0, procedimentos: {} };
@@ -379,7 +375,6 @@
                 <button type="button" onClick={() => setActiveTab('configuracoes')} className={`px-6 py-3.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'configuracoes' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transform -translate-y-0.5' : 'bg-transparent text-blue-700 hover:bg-white hover:shadow-sm'}`}>⚙️ Configurações</button>
               </div>
 
-              {/* ABA: NOVO REGISTRO */}
               {activeTab === 'registro' && (
                 <div className="bg-white rounded-b-2xl shadow-xl p-6 sm:p-10 animate-fade-in border border-blue-50">
                     <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8 border-b border-blue-50 pb-6">
@@ -400,7 +395,6 @@
                           <div><label className={labelCss}>Nome do Paciente</label><input type="text" placeholder="Ex: João da Silva" value={nomePaciente} onChange={e => setNomePaciente(e.target.value)} className={inputCss} /></div>
                         </div>
 
-                        {/* RENDERIZA OS CAMPOS DE CIRURGIA COM O NOVO CAMPO DE CLASSIFICAÇÃO */}
                         {tipoRegistro === 'Cirurgia' && (
                             <div className="animate-fade-in space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -512,7 +506,6 @@
                 </div>
               )}
 
-              {/* ABA: HISTÓRICO */}
               {activeTab === 'historico' && (
                 <div className="bg-white rounded-b-2xl shadow-xl p-6 sm:p-10 animate-fade-in border border-blue-50">
                   <div className="flex items-center gap-3 mb-8 border-b border-blue-50 pb-4">
@@ -536,7 +529,6 @@
                                             {reg.data ? reg.data.split('-').reverse().join('/') : ''}
                                         </span>
                                       </div>
-                                      
                                       <p className={`text-xs font-bold uppercase mb-3 ${reg.tipoRegistro === 'Exame' ? 'text-indigo-600' : reg.tipoRegistro === 'Suspensão' ? 'text-rose-600' : 'text-blue-600'}`}>
                                           {reg.tipoRegistro === 'Exame' ? (
                                               <span>Exame Médico <span className="text-indigo-300 font-black px-1">•</span> {reg.tipoExame}</span>
@@ -546,12 +538,10 @@
                                               <span>{reg.especialidade} <span className="text-blue-300 font-black px-1">•</span> {reg.cirurgia}</span>
                                           )}
                                       </p>
-                                      
                                       <div className="flex flex-wrap gap-2 text-[10px] font-bold uppercase">
                                           {reg.tipoRegistro === 'Cirurgia' && <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg border border-slate-200">{reg.natureza}</span>}
                                           {reg.tipoRegistro === 'Cirurgia' && <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg border border-slate-200">{reg.porte}</span>}
                                           {reg.tipoRegistro === 'Cirurgia' && reg.classificacao && reg.classificacao !== '-' && <span className="bg-cyan-50 text-cyan-700 px-3 py-1 rounded-lg border border-cyan-200">{reg.classificacao}</span>}
-                                          
                                           {reg.tipoRegistro === 'Suspensão' ? (
                                               <span className="bg-rose-100 text-rose-700 px-3 py-1 rounded-lg border border-rose-200 whitespace-normal break-words max-w-full">Motivo: {reg.motivoSuspensao}</span>
                                           ) : (
@@ -574,11 +564,8 @@
                 </div>
               )}
 
-              {/* ABA: DASHBOARD NATIVO INTERATIVO */}
               {activeTab === 'dashboard' && (
                 <div className="bg-white rounded-b-2xl shadow-xl p-6 sm:p-10 animate-fade-in border border-blue-50 space-y-10">
-                  
-                  {/* FILTRO MENSAL DO DASHBOARD */}
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-blue-50/50 p-4 rounded-xl border border-blue-100">
                       <div>
                           <h3 className="text-blue-950 font-black text-lg">Visão e Estatísticas</h3>
@@ -595,18 +582,14 @@
                       </select>
                   </div>
 
-                  {/* SEÇÃO 1: CIRURGIAS REALIZADAS */}
                   <div>
                       <h2 className="text-sm font-black text-blue-800 uppercase tracking-widest mb-4 flex items-center gap-2">✅ Cirurgias Realizadas</h2>
-                      
-                      {/* LINHA SUPERIOR DO DASHBOARD (4 COLUNAS: TOTAL, NATUREZA, PORTE E CLASSIFICAÇÃO) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
                           <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-6 text-center shadow-lg flex flex-col justify-center items-center relative overflow-hidden">
                               <div className="absolute top-0 right-0 -mr-4 -mt-4 opacity-20 text-8xl">📊</div>
                               <p className="text-[10px] font-bold uppercase tracking-widest opacity-90 mb-2 relative z-10">Total de Cirurgias</p>
                               <p className="text-6xl font-black leading-none relative z-10">{stats.totalCirurgias}</p>
                           </div>
-                          
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-blue-50 flex flex-col items-center justify-center">
                               <p className="text-[9px] font-black uppercase text-blue-600 tracking-widest w-full text-center">Classificação (Natureza)</p>
                               {stats.totalCirurgias > 0 ? (
@@ -615,31 +598,28 @@
                                           <div className="grafico-donut-furo"></div>
                                       </div>
                                       <div className="space-y-1.5 text-[10px] font-bold text-slate-600">
-                                          <div className="flex items-center gap-1.5 hover:bg-blue-50 p-1 rounded transition-colors cursor-default"><span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>Eletiva ({stats.natureza['Eletiva']})</div>
-                                          <div className="flex items-center gap-1.5 hover:bg-blue-50 p-1 rounded transition-colors cursor-default"><span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Urgência ({stats.natureza['Urgência']})</div>
-                                          <div className="flex items-center gap-1.5 hover:bg-blue-50 p-1 rounded transition-colors cursor-default"><span className="w-2.5 h-2.5 rounded-full bg-[#e11d48]"></span>Emergência ({stats.natureza['Emergência']})</div>
+                                          <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>Eletiva ({stats.natureza['Eletiva']})</div>
+                                          <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Urgência ({stats.natureza['Urgência']})</div>
+                                          <div className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#e11d48]"></span>Emergência ({stats.natureza['Emergência']})</div>
                                       </div>
                                   </div>
                               ) : ( <p className="text-xs text-blue-400 font-bold mt-5">Sem dados</p> )}
                           </div>
-
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-blue-50 flex flex-col justify-center">
                               <p className="text-[10px] font-black uppercase text-blue-600 mb-4 border-b border-blue-50 pb-3 tracking-widest">Complexidade (Porte)</p>
                               <div className="space-y-3">
-                                  <p className="text-xs font-bold flex justify-between items-center hover:bg-emerald-50 p-1 rounded transition-colors"><span className="text-slate-500">Pequeno Porte</span> <span className="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md">{stats.porte['Pequeno Porte']}</span></p>
-                                  <p className="text-xs font-bold flex justify-between items-center hover:bg-amber-50 p-1 rounded transition-colors"><span className="text-slate-500">Médio Porte</span> <span className="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md">{stats.porte['Médio Porte']}</span></p>
-                                  <p className="text-xs font-bold flex justify-between items-center hover:bg-rose-50 p-1 rounded transition-colors"><span className="text-slate-500">Grande Porte</span> <span className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md">{stats.porte['Grande Porte']}</span></p>
+                                  <p className="text-xs font-bold flex justify-between items-center"><span className="text-slate-500">Pequeno Porte</span> <span className="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md">{stats.porte['Pequeno Porte']}</span></p>
+                                  <p className="text-xs font-bold flex justify-between items-center"><span className="text-slate-500">Médio Porte</span> <span className="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md">{stats.porte['Médio Porte']}</span></p>
+                                  <p className="text-xs font-bold flex justify-between items-center"><span className="text-slate-500">Grande Porte</span> <span className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md">{stats.porte['Grande Porte']}</span></p>
                               </div>
                           </div>
-
-                          {/* NOVO BLOCO: CLASSIFICAÇÃO DE CONTAMINAÇÃO */}
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-blue-50 flex flex-col justify-center">
                               <p className="text-[10px] font-black uppercase text-blue-600 mb-4 border-b border-blue-50 pb-3 tracking-widest">Classificação da Cirurgia</p>
                               <div className="space-y-2.5">
-                                  <p className="text-[11px] font-bold flex justify-between items-center hover:bg-teal-50 p-1 rounded transition-colors"><span className="text-slate-500">Limpa</span> <span className="bg-teal-100 text-teal-700 px-2 py-0.5 rounded-md">{stats.classificacao['Limpa']}</span></p>
-                                  <p className="text-[11px] font-bold flex justify-between items-center hover:bg-yellow-50 p-1 rounded transition-colors"><span className="text-slate-500 truncate pr-1">Potenc. Contaminada</span> <span className="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-md">{stats.classificacao['Potencialmente Contaminada']}</span></p>
-                                  <p className="text-[11px] font-bold flex justify-between items-center hover:bg-orange-50 p-1 rounded transition-colors"><span className="text-slate-500">Contaminada</span> <span className="bg-orange-100 text-orange-700 px-2 py-0.5 rounded-md">{stats.classificacao['Contaminada']}</span></p>
-                                  <p className="text-[11px] font-bold flex justify-between items-center hover:bg-red-50 p-1 rounded transition-colors"><span className="text-slate-500">Infectada</span> <span className="bg-red-100 text-red-700 px-2 py-0.5 rounded-md">{stats.classificacao['Infectada']}</span></p>
+                                  <p className="text-[11px] font-bold flex justify-between items-center"><span className="text-slate-500">Limpa</span> <span className="bg-teal-100 text-teal-700 px-2 py-0.5 rounded-md">{stats.classificacao['Limpa']}</span></p>
+                                  <p className="text-[11px] font-bold flex justify-between items-center"><span className="text-slate-500 truncate pr-1">Potenc. Contaminada</span> <span className="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-md">{stats.classificacao['Potencialmente Contaminada']}</span></p>
+                                  <p className="text-[11px] font-bold flex justify-between items-center"><span className="text-slate-500">Contaminada</span> <span className="bg-orange-100 text-orange-700 px-2 py-0.5 rounded-md">{stats.classificacao['Contaminada']}</span></p>
+                                  <p className="text-[11px] font-bold flex justify-between items-center"><span className="text-slate-500">Infectada</span> <span className="bg-red-100 text-red-700 px-2 py-0.5 rounded-md">{stats.classificacao['Infectada']}</span></p>
                               </div>
                           </div>
                       </div>
@@ -665,7 +645,6 @@
                                   </div>
                               </div>
                           </div>
-
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-blue-50 flex flex-col">
                               <p className="text-[10px] font-black uppercase text-blue-600 mb-4 border-b border-blue-50 pb-3 tracking-widest">Cirurgias por Especialidade</p>
                               {dadosGraficoEspecialidades.length === 0 ? (
@@ -681,7 +660,7 @@
                                                       <span className="text-indigo-600 font-black">{esp.Cirurgias} cir.</span>
                                                   </div>
                                                   <div className="w-full bg-blue-50 rounded-full h-2 mb-3 relative overflow-hidden border border-blue-100">
-                                                      <div className="bg-gradient-to-r from-blue-400 to-indigo-500 h-full rounded-full animate-grow group-hover:from-blue-500 group-hover:to-indigo-600 transition-colors" style={{ width: `${porcentagem}%` }}></div>
+                                                      <div className="bg-gradient-to-r from-blue-400 to-indigo-500 h-full rounded-full animate-grow" style={{ width: `${porcentagem}%` }}></div>
                                                   </div>
                                                   <div className="space-y-1.5 pl-2 border-l-2 border-indigo-200 mt-2 bg-slate-50/50 p-2 rounded-lg">
                                                       {Object.keys(esp.detalhes).sort((a,b) => esp.detalhes[b] - esp.detalhes[a]).map(proc => (
@@ -700,23 +679,16 @@
                       </div>
                   </div>
 
-                  {/* SEÇÃO 2: SUSPENSÕES */}
                   <div className="border-t border-slate-200 pt-8">
                       <h2 className="text-sm font-black text-rose-700 uppercase tracking-widest mb-4 flex items-center gap-2">🚨 Indicadores de Suspensão</h2>
-                      
                       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                          
-                          {/* Total de Suspensões */}
                           <div className="bg-gradient-to-br from-rose-500 to-red-700 text-white rounded-2xl p-6 text-center shadow-lg flex flex-col justify-center items-center relative overflow-hidden">
                               <div className="absolute top-0 right-0 -mr-4 -mt-4 opacity-10 text-8xl">🚫</div>
                               <p className="text-xs font-bold uppercase tracking-widest opacity-90 mb-2 relative z-10">Cirurgias Suspensas</p>
                               <p className="text-6xl font-black leading-none relative z-10">{stats.totalSuspensas}</p>
                           </div>
-
-                          {/* Gráfico Financeiro de Linha SVG */}
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-rose-100 lg:col-span-2 flex flex-col">
                               <p className="text-[10px] font-black uppercase text-rose-600 mb-2 border-b border-rose-50 pb-2 tracking-widest">Tendência Anual de Suspensões</p>
-                              
                               <div className="flex-1 w-full overflow-x-auto custom-scrollbar mt-4">
                                   <div className="min-w-[400px] h-[150px] relative grafico-linha">
                                       <svg viewBox="0 0 500 150" className="w-full h-full overflow-visible">
@@ -726,18 +698,14 @@
                                                   <stop offset="100%" stopColor="#f43f5e" stopOpacity="0" />
                                               </linearGradient>
                                           </defs>
-                                          
                                           <line x1="0" y1="20" x2="500" y2="20" stroke="#f1f5f9" strokeWidth="1" />
                                           <line x1="0" y1="70" x2="500" y2="70" stroke="#f1f5f9" strokeWidth="1" />
                                           <line x1="0" y1="120" x2="500" y2="120" stroke="#e2e8f0" strokeWidth="2" />
-
                                           {mesesNomes.map((mes, i) => (
                                               <text key={mes} x={(i / 11) * chartWidth} y="140" fill="#64748b" fontSize="10" fontWeight="bold" textAnchor="middle">{mes}</text>
                                           ))}
-
                                           <path className="area" d={dArea} fill="url(#gradRed)" opacity="0" />
                                           <polyline className="linha" points={pontosGrafico.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#e11d48" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                                          
                                           {pontosGrafico.map((p, i) => (
                                               <circle key={i} cx={p.x} cy={p.y} r="4" fill="white" stroke="#e11d48" strokeWidth="2">
                                                   <title>{`${mesesNomes[i]}: ${p.val} Suspensões`}</title>
@@ -747,8 +715,6 @@
                                   </div>
                               </div>
                           </div>
-
-                          {/* Motivos da Suspensão */}
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-rose-100 lg:col-span-2">
                               <p className="text-[10px] font-black uppercase text-rose-600 mb-4 border-b border-rose-50 pb-3 tracking-widest">Motivos Principais de Suspensão</p>
                               {Object.keys(stats.motivosSuspensao).length === 0 ? (
@@ -773,8 +739,6 @@
                                   </div>
                               )}
                           </div>
-
-                          {/* Suspensão por Especialidade e Procedimento */}
                           <div className="bg-white rounded-2xl p-6 shadow-md border border-rose-100 max-h-[400px] overflow-y-auto custom-scrollbar">
                               <p className="text-[10px] font-black uppercase text-rose-600 mb-4 border-b border-rose-50 pb-3 tracking-widest">Suspensões por Procedimento</p>
                               {Object.keys(stats.suspensaoEspecialidade).length === 0 ? (
@@ -800,42 +764,37 @@
                                   </div>
                               )}
                           </div>
-
                       </div>
                   </div>
 
-                  {/* SEÇÃO 3: EXAMES MÉDICOS */}
                   <div className="border-t border-slate-200 pt-8">
                       <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 shadow-md border border-indigo-100">
                           <p className="text-[10px] font-black uppercase text-indigo-600 mb-5 border-b border-indigo-100 pb-3 tracking-widest flex items-center gap-2">🔍 Exames: Colonoscopia & Endoscopia</p>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50 cursor-default">
+                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50">
                                   <span className="text-xs font-bold text-slate-500 uppercase mb-1">Total Exames</span>
                                   <span className="text-3xl font-black text-indigo-700">{stats.totalExames}</span>
                               </div>
-                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50 cursor-default">
+                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50">
                                   <span className="text-xs font-bold text-slate-500 uppercase mb-1">Endoscopias</span>
                                   <span className="text-3xl font-black text-purple-600">{stats.exames['Endoscopia']}</span>
                               </div>
-                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50 cursor-default">
+                              <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col justify-center items-center border border-indigo-50">
                                   <span className="text-xs font-bold text-slate-500 uppercase mb-1">Colonoscopias</span>
                                   <span className="text-3xl font-black text-indigo-500">{stats.exames['Colonoscopia']}</span>
                               </div>
                           </div>
                       </div>
                   </div>
-
                 </div>
               )}
 
-              {/* ABA DE CONFIGURAÇÕES PARA A LOGO */}
               {activeTab === 'configuracoes' && (
                 <div className="bg-white rounded-b-2xl shadow-xl p-6 sm:p-10 animate-fade-in border border-blue-50">
                     <div className="flex items-center gap-3 mb-8 border-b border-blue-50 pb-4">
                         <span className="bg-blue-100 text-blue-600 p-2 rounded-lg">⚙️</span>
                         <h2 className="text-xl font-black text-blue-950">Configurações do Sistema</h2>
                     </div>
-
                     <div className="bg-blue-50/50 border border-blue-100 p-8 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start gap-8">
                         {fotoApp ? (
                             <div className="relative group">
@@ -845,11 +804,9 @@
                         ) : (
                             <div className="w-32 h-32 rounded-2xl border-4 border-dashed border-blue-200 bg-white flex items-center justify-center text-blue-300 text-4xl shadow-sm">🛡️</div>
                         )}
-                        
                         <div className="flex flex-col justify-center flex-1 text-center sm:text-left">
                             <h3 className="font-bold text-blue-900 text-lg mb-2">Identidade Visual</h3>
                             <p className="text-sm text-blue-600 mb-6">Altere a logo da sua instituição. Essa imagem aparecerá na tela de login e no painel interno para todos os usuários.</p>
-                            
                             <div>
                                 <label className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3.5 rounded-xl font-black text-sm cursor-pointer shadow-lg shadow-blue-500/30 transition-all active:scale-95 inline-block">
                                     Enviar Nova Logo
@@ -861,7 +818,6 @@
                     </div>
                 </div>
               )}
-
             </div>
           </div>
         );
